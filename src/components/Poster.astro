@@ -1,0 +1,49 @@
+---
+/**
+ * Official YouTube poster. The image is YouTube's own (hotlinked from i.ytimg.com, never rehosted) and the poster
+ * is always the play control of THAT SAME video: on click it is replaced by a youtube-nocookie iframe.
+ * If the image fails (or YouTube answers with its 120 px placeholder) a typographic panel takes over — still a play button.
+ */
+interface Props {
+  id: string;
+  title: string;
+  img: string;
+  channel: string;
+  class?: string;
+  position?: string;
+  eager?: boolean;
+  play?: string;
+  meta?: string;
+  credit?: string;           // inline style for the credit position
+  creditInk?: boolean;
+  playStyle?: string;        // inline style for the play pill position
+  noPill?: boolean;
+  fallbackTitle?: string;
+  sizes?: string;
+}
+const { id, title, img, channel, class: cls, position = '50% 50%', eager = false, play = 'Lire la vidéo', meta, credit = 'bottom:.6rem;right:.75rem;text-align:right', creditInk = false, playStyle = 'left:1rem;bottom:1rem', noPill = false, fallbackTitle } = Astro.props;
+---
+<div class:list={['poster', cls]} data-poster={id} data-title={title}>
+  <button type="button" class="poster__btn" aria-label={`Lire la vidéo officielle : ${title}`}>
+    <img
+      class="poster__img"
+      src={img}
+      alt=""
+      style={`object-position:${position}`}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'low'}
+      decoding={eager ? 'sync' : 'async'}
+      referrerpolicy="strict-origin-when-cross-origin"
+      onerror="this.closest('.poster').classList.add('is-fallback')"
+    />
+    <span class="poster__fallback" aria-hidden="true"><b>Mekouar Maths</b><span>{fallbackTitle ?? title}</span></span>
+  </button>
+  {!noPill && (
+    <span class="poster__play" style={playStyle} aria-hidden="true">
+      <i><svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></i>
+      <span>{play}{meta && <small>{meta}</small>}</span>
+    </span>
+  )}
+  <p class:list={['poster__credit', creditInk && 'poster__credit--ink']} style={credit}>Image : vidéo officielle YouTube — {channel}</p>
+  <slot />
+</div>
