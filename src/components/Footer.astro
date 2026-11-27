@@ -1,0 +1,42 @@
+---
+import { identity, links, nav } from '../data/site';
+import { url } from '../lib/url';
+---
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__id">
+      <p class="foot__name">Mekouar <span class="hand">Maths</span></p>
+      <p class="foot__line">{identity.title} · Mathématiques · 2 BAC &amp; 1 BAC SM</p>
+      <p class="foot__motto hand">{identity.motto}</p>
+    </div>
+    <nav aria-label="Plan de la page" class="foot__nav">
+      <p class="foot__h">Sur cette page</p>
+      <ul>{nav.map((n) => <li><a href={url(`#${n.id}`)}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="foot__nav">
+      <p class="foot__h">Chaîne officielle</p>
+      <ul><li><a href={links.youtube} target="_blank" rel="noopener">YouTube — @Mekouarmaths<span class="sr-only"> (nouvel onglet)</span></a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot__legal">
+    <p>Concept de site internet proposé par Mansour Technologies — Démonstration non officielle. Site non affilié au professeur ni au Groupe Scolaire Les Cracks. Images : vidéos officielles YouTube (Mekouar Maths ; GS. LESCRACKS), affichées par YouTube.</p>
+    <p><a class="foot__credit" href="https://mansourtechnologies.com/" target="_blank" rel="noopener">Concept digital proposé par Mansour Technologies.</a></p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--night); color: #d9dbe1; padding: clamp(3rem, 2rem + 4vw, 5rem) 0 2rem; }
+  .foot a { color: #fff; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr; }
+  @media (max-width: 820px) { .foot__grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .foot__name { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.6rem; color: #fff; }
+  .foot__name .hand { text-transform: none; color: #9cbcf5; font-size: 1.9rem; display: inline-block; transform: rotate(-5deg); }
+  .foot__line { margin-top: .4rem; font-size: .92rem; }
+  .foot__motto { margin-top: 1rem; font-size: 1.35rem; color: var(--amber); }
+  .foot__h { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: #aeb3bf; margin-bottom: .8rem; font-weight: 650; }
+  .foot__nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; font-size: .95rem; }
+  .foot__legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; font-size: .78rem; color: #aeb3bf; }
+  .foot__legal p:first-child { max-width: 46rem; }
+  .foot__credit { font-weight: 650; }
+</style>

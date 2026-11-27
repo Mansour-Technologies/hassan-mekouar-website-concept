@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource/stix-two-text/latin-400-italic.css';
+import '@fontsource/stix-two-text/latin-400.css';
+import '@fontsource/gochi-hand/latin-400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { identity, notice, theme, posters } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props { title?: string; description: string; preloadHero?: boolean; }
+const { title, description, preloadHero = false } = Astro.props;
+const fullTitle = title ? `${title} — ${identity.brand} · Concept` : `${identity.name} — Mekouar Maths, 2 BAC & 1 BAC SM · Concept de site`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url('og.png'), Astro.site).href;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={theme.board} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    {preloadHero && <link rel="preload" as="image" href={posters.hero.img} fetchpriority="high" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={`${description} Concept non officiel proposé par Mansour Technologies.`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Concept de site — Hassan Mekouar, Mekouar Maths. Démonstration non officielle." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <p class="demo-notice" data-demo-notice>{notice.text}</p>
+    <Header />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { initPosters } from '../lib/posters';
+      initPosters();
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        els.forEach((e) => e.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        }), { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+        els.forEach((e) => io.observe(e));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .demo-notice {
+    background: linear-gradient(180deg, #dcdee2, #c9ccd2);
+    color: var(--ink);
+    font-size: .74rem; line-height: 1.35; letter-spacing: .005em;
+    padding: .45rem var(--gutter);
+    text-align: center;
+    border-bottom: 1px solid #b3b7be;
+  }
+  main:focus { outline: none; }
+</style>

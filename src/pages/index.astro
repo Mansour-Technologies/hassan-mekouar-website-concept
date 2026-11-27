@@ -1,0 +1,520 @@
+---
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import { identity, links, latest, archive, posters, voice } from '../data/site';
+---
+<Base description="Hassan Mekouar, professeur de mathématiques — Mekouar Maths : cours au tableau, exercices corrigés et révisions pour la 2 BAC et la 1 BAC SM." preloadHero>
+
+  <!-- ═════ HERO ═════ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media">
+      <Poster
+        id={posters.hero.id}
+        title={posters.hero.title}
+        img={posters.hero.img}
+        channel={posters.hero.channel}
+        class="hero__poster"
+        eager
+        position="0% 28%"
+        play="Voir le cours au tableau"
+        meta={`Limites et continuité · ${latest.duration}`}
+        credit="top:.7rem;left:var(--gutter)"
+        playStyle="left:var(--gutter);bottom:calc(var(--fade) + .5rem)"
+        fallbackTitle="Limites et continuité — Partie 1"
+      />
+    </div>
+
+    <div class="hero__ghost" aria-hidden="true">
+      <span class="hand">f est continue en a ⇔ lim f(x) = f(a)</span>
+      <span class="hand">x² − 1 = (x − 1)(x + 1)</span>
+    </div>
+
+    <div class="wrap hero__text">
+      <p class="hero__kicker">{identity.title}</p>
+      <h1 id="hero-title" class="hero__name">
+        <span class="hero__first">Hassan</span>
+        <span class="hero__last ul-marker">Mekouar<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M3 13 C 70 6, 150 5, 297 9" /></svg></span>
+      </h1>
+      <p class="hero__subject">
+        <span class="hero__subj">Mathématiques</span>
+        <span class="lvl"><span>2 BAC</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 L97 3 L96 36 L3 37 Z" /></svg></span>
+        <span class="lvl"><span>1 BAC SM</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3 4 L96 6 L97 35 L4 37 Z" /></svg></span>
+      </p>
+      <p class="hero__motto"><span class="hand">{voice.motto.text}</span> <span class="source">— sa chaîne, Mekouar Maths</span></p>
+      <div class="hero__cta">
+        <button type="button" class="btn" data-play={latest.id}>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          Voir son dernier cours
+        </button>
+        <a class="btn btn--ghost" href={links.subscribe} target="_blank" rel="noopener">S’abonner à la chaîne <span class="btn__arrow" aria-hidden="true">→</span><span class="sr-only"> (YouTube, nouvel onglet)</span></a>
+      </div>
+    </div>
+    <div class="tray" aria-hidden="true"><i class="tray__mk tray__mk--red"></i><i class="tray__mk tray__mk--blue"></i><i class="tray__mk tray__mk--ink"></i></div>
+  </section>
+
+  <!-- ═════ LE PROFESSEUR ═════ -->
+  <section class="prof" id="professeur" aria-labelledby="prof-title">
+    <div class="wrap prof__grid">
+      <div class="prof__text" data-reveal>
+        <p class="kicker">Le professeur</p>
+        <h2 class="h2" id="prof-title">Les maths du bac, <span class="hand">écrites au feutre.</span></h2>
+        <p class="lead">Hassan Mekouar enseigne les mathématiques du lycée marocain. En octobre 2026, il ouvre <strong>Mekouar Maths</strong>, sa chaîne YouTube pour la 2 BAC et la 1 BAC Sciences Mathématiques&nbsp;: des cours expliqués pas à pas, des exercices corrigés, des révisions pour l’examen national.</p>
+        <p class="prof__p">On le voyait déjà au tableau en mars 2020. Le Groupe Scolaire Les Cracks publiait alors ses séances de 2<sup>e</sup> Bac SVT, filmées en classe&nbsp;: intégration par parties, nombres complexes. Même geste qu’aujourd’hui&nbsp;: l’énoncé en haut du tableau, puis le calcul, ligne par ligne.</p>
+
+        <dl class="ledger">
+          <div><dt class="hand">Matière :</dt><dd>Mathématiques</dd></div>
+          <div><dt class="hand">Niveaux :</dt><dd>2 BAC · 1 BAC SM</dd></div>
+          <div><dt class="hand">En ligne :</dt><dd>Limites et continuité — Partie&nbsp;1</dd></div>
+          <div><dt class="hand">Objectif :</dt><dd>préparation au contrôle 1</dd></div>
+          <div><dt class="hand">Au tableau :</dt><dd>en français, au feutre noir, rouge et bleu</dd></div>
+        </dl>
+        <p class="source">Sources : description et bannière de la chaîne Mekouar Maths&nbsp;; vidéos du Groupe Scolaire Les Cracks, mars 2020.</p>
+      </div>
+
+      <figure class="prof__fig" data-reveal>
+        <Poster
+          id={posters.professeur.id}
+          title={posters.professeur.title}
+          img={posters.professeur.img}
+          channel={posters.professeur.channel}
+          class="prof__poster"
+          position="24% 50%"
+          play="Nombres complexes, 2020"
+          meta="Exercice 6 · 5 min 54"
+          credit="top:.6rem;left:.75rem"
+          playStyle="left:.9rem;bottom:.9rem"
+        />
+        <figcaption class="prof__cap"><span class="hand">mars 2020 →</span> 2<sup>e</sup> Bac SVT, Groupe Scolaire Les Cracks. Au tableau&nbsp;: <span class="m">|u|</span> = 2√2.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═════ AU TABLEAU ═════ -->
+  <section class="board-sec" id="methode" aria-labelledby="methode-title">
+    <div class="wrap">
+      <header class="board-sec__head" data-reveal>
+        <p class="kicker">Au tableau · vidéo du {latest.dateLabel}</p>
+        <h2 class="h2" id="methode-title"><span class="m">f</span> est-elle continue en&nbsp;1&nbsp;?</h2>
+        <p class="lead">La question est écrite de sa main, dans «&nbsp;Limites et continuité — Partie&nbsp;1&nbsp;». Il pose d’abord la définition, encadrée en bleu, puis l’énoncé, puis le calcul. Voici ce raisonnement, ligne par ligne.</p>
+      </header>
+
+      <div class="board-sec__grid">
+        <div class="wb" data-board>
+          <div class="wb__surface">
+            <p class="wb__handle hand" aria-hidden="true">Mekouar Maths</p>
+            <p class="wb__title hand">La continuité d’une fonction numérique</p>
+            <ol class="wb__lines">
+              <li class="wb__line wb__def" style="--i:0">
+                <span class="g"><span class="m">f</span>&nbsp;est continue en&nbsp;<span class="m">a</span></span>
+                <span class="g"><span class="op">⇔</span>&nbsp;<span class="lim"><span>lim</span><small><span class="m">x</span>→<span class="m">a</span></small></span>&nbsp;<span class="m">f</span>(<span class="m">x</span>) = <span class="m">f</span>(<span class="m">a</span>)</span>
+              </li>
+              <li class="wb__line wb__sys" style="--i:1">
+                <span class="brace" aria-hidden="true">{'{'}</span>
+                <span class="sys">
+                  <span class="g"><span class="m">f</span>(<span class="m">x</span>) = <span class="frac"><span><span class="m">x</span>² − 1</span><span><span class="m">x</span> − 1</span></span>&nbsp;<span class="hand note">si</span>&nbsp;<span class="m">x</span>&nbsp;<span class="op">≠</span>&nbsp;1</span>
+                  <span class="g"><span class="m">f</span>(1) = 2</span>
+                </span>
+              </li>
+              <li class="wb__line wb__q" style="--i:2"><span class="hand"><span class="m">f</span> est-elle continue en 1 ?</span></li>
+              <li class="wb__line wb__calc" style="--i:3">
+                <span class="g"><span class="lim"><span>lim</span><small><span class="m">x</span>→1</small></span>&nbsp;<span class="m">f</span>(<span class="m">x</span>)</span>
+                <span class="g">= <span class="lim"><span>lim</span><small><span class="m">x</span>→1</small></span>&nbsp;<span class="frac"><span>(<span class="m">x</span> − 1)(<span class="m">x</span> + 1)</span><span><span class="m">x</span> − 1</span></span></span>
+                <span class="g">= <span class="lim"><span>lim</span><small><span class="m">x</span>→1</small></span>&nbsp;(<span class="m">x</span> + 1)</span>
+                <span class="g">= <b class="res">2</b></span>
+              </li>
+              <li class="wb__line wb__concl" style="--i:4">
+                <span class="g"><span class="lim"><span>lim</span><small><span class="m">x</span>→1</small></span>&nbsp;<span class="m">f</span>(<span class="m">x</span>) = <span class="m">f</span>(1)</span>
+                <span class="g"><span class="op">⇒</span>&nbsp;<span class="hand">donc <span class="m">f</span> est continue en 1.</span></span>
+              </li>
+            </ol>
+          </div>
+          <div class="wb__rail" aria-hidden="true"></div>
+        </div>
+
+        <aside class="board-sec__side">
+          <Poster
+            id={posters.methode.id}
+            title={posters.methode.title}
+            img={posters.methode.img}
+            channel={posters.methode.channel}
+            class="board-sec__poster"
+            position="50% 50%"
+            play="Revoir ce passage"
+            meta={`2 BAC · ${latest.duration}`}
+            credit="top:.5rem;right:.6rem;text-align:right"
+            playStyle="left:.75rem;bottom:.75rem"
+          />
+          <p class="source board-sec__note">Définition, énoncé et question relevés sur son tableau, au premier quart de la vidéo. La factorisation et la conclusion sont rédigées par Mansour Technologies pour cette démonstration.</p>
+          <blockquote class="pull" data-reveal>
+            <svg class="pull__box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 L98 1.5 L99 97 L1.5 98.5 Z" /></svg>
+            <p>« {voice.method.text} »</p>
+            <footer class="source">Ses mots — {voice.method.source}</footer>
+          </blockquote>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ PROGRAMME ═════ -->
+  <section class="prog" id="programme" aria-labelledby="prog-title">
+    <div class="wrap prog__grid">
+      <div class="prog__main">
+        <p class="kicker" data-reveal>Ce que propose Mekouar Maths</p>
+        <h2 class="h2 prog__title" id="prog-title" data-reveal>Cours. <span class="prog__t2">Exercices corrigés.</span> <span class="prog__t3">Révisions.</span></h2>
+        <p class="lead" data-reveal>Les trois mots de sa bannière, pour deux niveaux du lycée marocain.</p>
+
+        <ol class="offer">
+          <li data-reveal>
+            <span class="offer__n hand">Ex <i>1</i></span>
+            <div>
+              <h3>Le cours, pas à pas</h3>
+              <p>Chaque chapitre est repris au tableau et découpé en parties. La première est en ligne&nbsp;: «&nbsp;Limites et continuité — Partie&nbsp;1&nbsp;», pour préparer le contrôle&nbsp;1.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="offer__n hand">Ex <i>2</i></span>
+            <div>
+              <h3>Les exercices corrigés</h3>
+              <p>L’exercice est résolu devant l’élève, du premier calcul à la conclusion. En 2020 déjà&nbsp;: <span class="m-up">∫</span> par parties, module et forme algébrique d’un nombre complexe.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <span class="offer__n hand">Ex <i>3</i></span>
+            <div>
+              <h3>Les révisions</h3>
+              <p>Pour aborder les contrôles et l’examen national avec les méthodes en main.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="levels" data-reveal>
+          <p class="levels__h hand">Niveaux&nbsp;:</p>
+          <p class="levels__lv"><span>2 BAC</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M3 5 L97 3 L96 36 L4 37 Z" /></svg></p>
+          <p class="levels__lv"><span>1 BAC SM</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4 L96 6 L97 35 L3 36 Z" /></svg></p>
+          <p class="levels__note">Annoncés par sa chaîne. En 2020&nbsp;: 2<sup>e</sup> Bac option SVT, au Groupe Scolaire Les Cracks.</p>
+        </div>
+      </div>
+
+      <figure class="prog__fig" data-reveal>
+        <Poster
+          id={posters.programme.id}
+          title={posters.programme.title}
+          img={posters.programme.img}
+          channel={posters.programme.channel}
+          class="prog__poster"
+          position="14% 50%"
+          play="Intégration par parties"
+          meta="2e Bac SVT · 2020 · 2 min 58"
+          credit="top:.6rem;right:.75rem;text-align:right"
+          playStyle="left:.9rem;bottom:.9rem"
+        />
+        <figcaption class="prog__cap"><span class="m-up">∫</span> <span class="m">u′v</span> d<span class="m">x</span> = [<span class="m">uv</span>] − <span class="m-up">∫</span> <span class="m">uv′</span> d<span class="m">x</span> <span class="hand">— au tableau, mars 2020</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═════ VIDÉOS ═════ -->
+  <section class="vids" id="videos" aria-labelledby="vids-title">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Ses vidéos</p>
+      <h2 class="h2" id="vids-title" data-reveal>De 2020 à 2026, <span class="hand">toujours au tableau.</span></h2>
+
+      <div class="vids__grid">
+        <article class="feat" data-reveal>
+          <Poster
+            id={posters.latestRow.id}
+            title={posters.latestRow.title}
+            img={posters.latestRow.img}
+            channel={posters.latestRow.channel}
+            class="feat__poster"
+            position="50% 50%"
+            play="Lire"
+            meta={latest.duration}
+            credit="top:.5rem;right:.6rem;text-align:right"
+            playStyle="left:.9rem;bottom:.9rem"
+          />
+          <p class="feat__meta"><span class="hand feat__new">Sur sa chaîne</span> {latest.dateLabel} · {latest.level} · {latest.duration}</p>
+          <h3 class="feat__title">{latest.title}</h3>
+          <p class="feat__desc">«&nbsp;{voice.pitch.text}&nbsp;» La première partie du chapitre, expliquée au tableau.</p>
+        </article>
+
+        <div class="arch">
+          <p class="arch__h" data-reveal><span class="hand">Mars 2020</span> <span>Groupe Scolaire Les Cracks · 2<sup>e</sup>&nbsp;Bac SVT</span></p>
+          <ol class="arch__list">
+            {archive.map((v, i) => (
+              <li class="arch__row" data-reveal>
+                <Poster id={v.id} title={v.title} img={v.img} channel={v.channel} class="arch__poster" position={v.position} noPill credit="display:none" />
+                <div class="arch__txt">
+                  <p class="arch__meta">{v.dateLabel} · {v.duration}</p>
+                  <h3 class="arch__title">{v.topic}</h3>
+                  <p class="arch__src">Partie {['1', '2', '1-2', '2-2'][i]} · vidéo officielle YouTube — {v.channel}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ ÉTUDIER AVEC LUI ═════ -->
+  <section class="study" id="etudier" aria-labelledby="study-title">
+    <div class="wrap">
+      <p class="kicker" data-reveal>Étudier avec lui</p>
+      <h2 class="h2" id="study-title" data-reveal>Trois consignes, <span class="hand">les siennes.</span></h2>
+      <ol class="steps">
+        <li data-reveal>
+          <span class="steps__n hand">1</span>
+          <h3>Abonne-toi</h3>
+          <p>«&nbsp;Abonne-toi à Mekouar Maths pour suivre la suite du cours et les prochaines vidéos.&nbsp;»</p>
+          <a class="steps__link" href={links.subscribe} target="_blank" rel="noopener">S’abonner sur YouTube <span aria-hidden="true">→</span><span class="sr-only"> (nouvel onglet)</span></a>
+        </li>
+        <li data-reveal>
+          <span class="steps__n hand">2</span>
+          <h3>Refais les exemples</h3>
+          <p>«&nbsp;Suis les explications, prends des notes et refais les exemples pour vérifier que tu as bien compris.&nbsp;»</p>
+          <button type="button" class="steps__link" data-play={latest.id}>Commencer par la Partie 1 <span aria-hidden="true">→</span></button>
+        </li>
+        <li data-reveal>
+          <span class="steps__n hand">3</span>
+          <h3>Pose tes questions</h3>
+          <p>«&nbsp;{voice.questions.text}&nbsp;»</p>
+          <a class="steps__link" href={links.latest} target="_blank" rel="noopener">Écrire un commentaire <span aria-hidden="true">→</span><span class="sr-only"> (YouTube, nouvel onglet)</span></a>
+        </li>
+      </ol>
+      <p class="source study__src">Citations : descriptions de sa chaîne et de la vidéo du {latest.dateLabel}. Cours en présentiel, groupes, horaires et tarifs ne sont pas publiés&nbsp;; ils seront ajoutés avec l’accord du professeur.</p>
+    </div>
+  </section>
+
+  <!-- ═════ CONTACT ═════ -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__in">
+      <p class="contact__hand hand" data-reveal>Une question sur un chapitre&nbsp;?</p>
+      <h2 class="contact__title" id="contact-title" data-reveal>Écris-la <span>sous la vidéo.</span></h2>
+      <p class="contact__lead" data-reveal>Il invite ses élèves à poser leurs questions en commentaire, sur sa chaîne YouTube — son canal officiel.</p>
+      <div class="contact__actions" data-reveal>
+        <a class="btn btn--light" data-contact="youtube-comment" href={links.latest} target="_blank" rel="noopener">Poser ma question <span class="btn__arrow" aria-hidden="true">→</span><span class="sr-only"> en commentaire sur YouTube (nouvel onglet)</span></a>
+        <a class="btn btn--line" data-contact="youtube" href={links.subscribe} target="_blank" rel="noopener">S’abonner à Mekouar Maths<span class="sr-only"> (YouTube, nouvel onglet)</span></a>
+        {links.whatsapp && <a class="btn btn--line" data-contact="whatsapp" href={links.whatsapp} target="_blank" rel="noopener">WhatsApp</a>}
+      </div>
+      <p class="contact__small" data-reveal>Canal vérifié&nbsp;: <a href={links.youtube} target="_blank" rel="noopener">youtube.com/@Mekouarmaths<span class="sr-only"> (nouvel onglet)</span></a>. WhatsApp, e-mail et Instagram seront ajoutés avec l’accord du professeur.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ─── HERO ─── */
+  .hero { --fade: 34%; position: relative; isolation: isolate; overflow: clip; background: var(--board); }
+  .hero__media { position: relative; height: min(66svh, 600px); min-height: 400px; }
+  .hero__media :global(.hero__poster) { position: absolute; inset: 0; background: var(--board); isolation: auto; }
+  .hero__media :global(.hero__poster .poster__img) { filter: saturate(.96) contrast(1.02); }
+  .hero__media::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      linear-gradient(180deg, transparent 0 calc(100% - var(--fade)), color-mix(in srgb, var(--board) 70%, transparent) calc(100% - var(--fade) * .45), var(--board) 100%),
+      linear-gradient(270deg, var(--board) 0, transparent 22%);
+  }
+  .hero__media :global(.poster__credit) { color: var(--ink-soft); text-shadow: 0 0 6px rgba(243,242,236,.9); }
+
+  .hero__ghost { position: absolute; z-index: 0; inset: auto 0 0 0; pointer-events: none; display: none; }
+  .hero__ghost span { display: block; color: rgba(18,21,31,.07); font-size: clamp(1.4rem, 1rem + 1.8vw, 2.4rem); white-space: nowrap; transform: rotate(-2deg); }
+
+  .hero__text { position: relative; z-index: 2; margin-top: -7.5rem; padding-bottom: 3.6rem; }
+  .hero__kicker { font-size: .8rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .hero__name { margin-top: .45rem; font-family: var(--display); line-height: .84; letter-spacing: -.045em; color: var(--ink); }
+  .hero__first { display: block; font-weight: 700; font-size: clamp(2.2rem, 1.4rem + 4vw, 4.4rem); letter-spacing: -.035em; }
+  .hero__last { font-weight: 900; text-transform: uppercase; font-size: clamp(3.6rem, 1.6rem + 10.4vw, 9.4rem); }
+  .hero__last svg { bottom: -.12em; height: .2em; }
+  .hero__last path { stroke-width: 7; }
+  .js .hero__last path.draw { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 1100ms 350ms var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .hero__subject { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; }
+  .hero__subj { font-weight: 700; font-size: 1.05rem; margin-right: .2rem; }
+  .lvl, .levels__lv { position: relative; display: inline-grid; place-items: center; padding: .28rem .8rem; font-weight: 800; font-size: .95rem; letter-spacing: .02em; color: var(--blue-deep); }
+  .lvl svg, .levels__lv svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .lvl path, .levels__lv path { fill: none; stroke: var(--blue); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .hero__motto { margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
+  .hero__motto .hand { font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.1rem); color: var(--blue); line-height: 1.1; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+  .hero__cta .btn { cursor: pointer; }
+
+  .tray { position: relative; z-index: 2; height: 14px; background: linear-gradient(180deg, #e8e9ec 0, #c4c7cd 45%, #9ea2aa 100%); box-shadow: 0 6px 14px -8px rgba(18,21,31,.35); }
+  .tray__mk { position: absolute; top: -7px; height: 9px; border-radius: 4px 2px 2px 4px; width: 64px; background: linear-gradient(90deg, #f0f0f0 0 72%, var(--c) 72%); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .tray__mk--red { --c: var(--red); right: calc(var(--gutter) + 160px); }
+  .tray__mk--blue { --c: var(--blue); right: calc(var(--gutter) + 82px); transform: rotate(-4deg); }
+  .tray__mk--ink { --c: var(--ink); right: var(--gutter); }
+
+  @media (min-width: 960px) {
+    .hero { --h: min(calc(100svh - 96px), 920px); --mw: min(48vw, calc(var(--h) * .74)); --fade: 0%; display: grid; grid-template-columns: var(--mw) minmax(0, 1fr); grid-template-rows: minmax(calc(var(--h) - 14px), auto) 14px; }
+    .hero__media { grid-column: 1; grid-row: 1; height: auto; min-height: 0; }
+    .hero__media :global(.hero__poster .poster__img) { -webkit-mask-image: linear-gradient(90deg, #000 0 62%, transparent 99%), linear-gradient(0deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, #000 0 62%, transparent 99%); }
+    .hero__media::after { background: linear-gradient(0deg, var(--board) 0, transparent 14%); }
+    .hero__media :global(.poster__play) { left: var(--gutter) !important; bottom: 2.4rem !important; }
+    .hero__text { grid-column: 2; grid-row: 1; margin: 0 0 0 -2vw; align-self: center; padding: 4rem var(--gutter) 4.5rem 0; max-width: 50rem; }
+    .hero__last { font-size: clamp(4.6rem, .6rem + 7vw, 9rem); }
+    .hero__ghost { display: block; inset: 10% 0 auto 50%; }
+    .hero__ghost span:nth-child(2) { margin: 50vh 0 0 14%; transform: rotate(1.5deg); }
+    .tray { grid-column: 1 / -1; grid-row: 2; align-self: end; }
+  }
+  @media (max-width: 380px) { .hero__text { margin-top: -6.5rem; } .hero__cta .btn { width: 100%; } }
+
+  /* ─── LE PROFESSEUR ─── */
+  .prof { padding: clamp(4.5rem, 3rem + 6vw, 8.5rem) 0; background: var(--paper); }
+  .prof__grid { display: grid; gap: 3rem; }
+  .prof .lead { margin-top: 1.5rem; }
+  .prof__p { margin-top: 1.1rem; max-width: 38rem; color: var(--ink-soft); }
+  .ledger { margin: 2.2rem 0 1rem; border-top: 1.5px solid var(--ink); max-width: 38rem; }
+  .ledger div { display: grid; grid-template-columns: 8.2rem 1fr; gap: 1rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid rgba(18,21,31,.12); }
+  .ledger dt { color: var(--red); font-size: 1.3rem; line-height: 1; }
+  .ledger dd { font-weight: 650; }
+  .prof__fig { position: relative; margin-inline: calc(var(--gutter) * -1); }
+  .prof__fig :global(.prof__poster) { aspect-ratio: 4 / 5; max-height: 80svh; width: 100%; }
+  .prof__cap { padding: .9rem var(--gutter) 0; font-size: .9rem; color: var(--ink-soft); }
+  .prof__cap .hand { color: var(--blue); font-size: 1.25rem; margin-right: .3rem; }
+  @media (min-width: 960px) {
+    .prof__grid { grid-template-columns: 1.08fr .92fr; gap: clamp(3rem, 6vw, 7rem); align-items: center; }
+    .prof__fig { margin: 0; }
+    .prof__fig :global(.prof__poster) { aspect-ratio: 4 / 5; box-shadow: 18px 18px 0 var(--board-2); }
+    .prof__cap { padding-inline: 0; }
+  }
+
+  /* ─── AU TABLEAU ─── */
+  .board-sec { padding: clamp(4.5rem, 3rem + 6vw, 8rem) 0; background: var(--board); position: relative; }
+  .board-sec__head { max-width: 50rem; }
+  @media (min-width: 1060px) { .board-sec__head { max-width: none; display: grid; grid-template-columns: auto minmax(0, 30rem); grid-template-rows: auto auto; column-gap: 4rem; align-items: end; } .board-sec__head .kicker { grid-column: 1 / -1; } .board-sec__head .lead { margin: 0 0 .6rem; } }
+  .board-sec__head .h2 { margin-top: 1rem; font-family: var(--math); font-weight: 400; letter-spacing: -.01em; font-size: clamp(2.6rem, 1.4rem + 5vw, 5.2rem); line-height: 1; }
+  .board-sec__head .h2 .m { font-size: 1.08em; }
+  .board-sec__head .lead { margin-top: 1.3rem; }
+  .board-sec__grid { display: grid; gap: 2.5rem; margin-top: 2.8rem; }
+  @media (min-width: 1060px) { .board-sec__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: 3rem; } }
+
+  .wb { margin-inline: calc(var(--gutter) * -.5); }
+  .wb__surface {
+    position: relative; overflow: hidden;
+    padding: clamp(1.3rem, .8rem + 2.4vw, 2.6rem) clamp(1rem, .5rem + 2.4vw, 2.8rem) clamp(1.6rem, 1rem + 2vw, 2.6rem);
+    background:
+      linear-gradient(115deg, transparent 0 58%, rgba(255,255,255,.75) 63%, transparent 70%),
+      linear-gradient(180deg, #fdfdfb, #f2f3f1);
+    border: 9px solid; border-image: linear-gradient(180deg, #e5e6e9, #a9adb5) 1;
+    box-shadow: 0 30px 50px -30px rgba(18,21,31,.4), inset 0 0 40px rgba(18,21,31,.04);
+    font-size: clamp(1.02rem, .85rem + .8vw, 1.45rem);
+  }
+  .wb__rail { height: 12px; margin: 0 4%; background: linear-gradient(180deg, #d9dbdf, #9da1a9); border-radius: 0 0 4px 4px; }
+  .wb__handle { color: var(--red); font-size: 1.15em; display: inline-block; border-bottom: 2px solid color-mix(in srgb, var(--red) 55%, transparent); line-height: 1.2; }
+  .wb__title { margin: .8rem 0 1.2rem; font-size: 1.35em; text-align: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; color: var(--ink); }
+  .wb__lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.05em; }
+  .wb__line { display: flex; flex-wrap: wrap; align-items: center; column-gap: .45em; row-gap: .5em; font-family: var(--math); line-height: 1.2; color: var(--ink); }
+  .g { display: inline-block; white-space: nowrap; }
+  .g > * { vertical-align: middle; }
+  .wb__sys { flex-wrap: nowrap; }
+  .wb__line .m { font-size: 1.06em; }
+  .op { margin-inline: .15em; font-family: 'Cambria Math', 'STIX Two Math', var(--math); }
+  .lim { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; vertical-align: middle; }
+  .lim > span { font-style: normal; }
+  .lim small { font-size: .58em; margin-top: .12em; white-space: nowrap; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; font-size: .92em; }
+  .frac > span { padding: 0 .2em; white-space: nowrap; }
+  .frac > span:first-child { border-bottom: 1.6px solid currentColor; padding-bottom: .08em; }
+  .brace { font-family: var(--math); font-size: 2.6em; line-height: .8; font-weight: 300; margin-right: .05em; }
+  .sys { display: inline-grid; gap: .45em; }
+  .sys > span { display: block; }
+  .note { font-size: 1.05em; color: var(--ink-soft); }
+  .wb__def { position: relative; padding: .55em .7em; justify-self: start; }
+  .wb__def::before { content: ''; position: absolute; inset: 0; border: 2.2px solid var(--blue); border-radius: 3px 6px 4px 5px; transform: rotate(-.6deg); }
+  .wb__q .hand { font-size: 1.3em; color: var(--ink); background: linear-gradient(transparent 82%, color-mix(in srgb, var(--red) 70%, transparent) 82% 92%, transparent 92%); }
+  .res { font-weight: 700; color: var(--blue-deep); padding: 0 .25em; border-radius: 50%; outline: 2px solid var(--blue); outline-offset: 2px; }
+  .wb__concl .hand { font-size: 1.25em; color: var(--red); }
+  .js [data-board] .wb__line { clip-path: inset(0 100% 0 0); transition: clip-path 900ms var(--ease) calc(var(--i) * 420ms + 150ms); }
+  .js [data-board].is-in .wb__line { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { .js [data-board] .wb__line { clip-path: none; transition: none; } }
+
+  .board-sec__side :global(.board-sec__poster) { aspect-ratio: 16 / 9; width: 100%; }
+  .board-sec__note { margin-top: .8rem; }
+  .pull { position: relative; margin: 2.2rem 0 0; padding: 1.5rem 1.4rem 1.3rem; }
+  .pull__box { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pull__box path { fill: none; stroke: var(--blue); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+  .pull p { font-family: var(--math); font-style: italic; font-size: clamp(1.3rem, 1.1rem + .7vw, 1.6rem); line-height: 1.35; }
+  .pull footer { margin-top: .9rem; }
+
+  /* ─── PROGRAMME ─── */
+  .prog { padding: clamp(4.5rem, 3rem + 6vw, 8.5rem) 0; background: var(--paper); }
+  .prog__grid { display: grid; gap: 3rem; }
+  .prog__title { margin-top: 1rem; }
+  .prog__t2 { color: var(--blue-deep); }
+  .prog__t3 { color: var(--red); }
+  .prog .lead { margin-top: 1.2rem; }
+  .offer { list-style: none; padding: 0; margin: 2.6rem 0 0; border-top: 1.5px solid var(--ink); }
+  .offer li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(18,21,31,.13); }
+  .offer__n { color: var(--red); font-size: 1.35rem; line-height: 1.2; white-space: nowrap; }
+  .offer__n i, .steps__n { font-style: normal; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border: 2px solid currentColor; border-radius: 50%; margin-left: .1em; line-height: 1; }
+  .offer h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); letter-spacing: -.02em; line-height: 1.1; }
+  .offer p { margin-top: .45rem; color: var(--ink-soft); max-width: 36rem; }
+  .levels { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; margin-top: 2.2rem; }
+  .levels__h { font-size: 1.4rem; color: var(--ink); }
+  .levels__lv { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); padding: .35rem 1rem; font-family: var(--display); font-weight: 900; }
+  .levels__note { flex-basis: 100%; font-size: .88rem; color: var(--ink-mute); }
+  .prog__fig :global(.prog__poster) { aspect-ratio: 3 / 4; width: 100%; max-height: 78svh; }
+  .prog__cap { margin-top: .9rem; font-family: var(--math); font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: .2rem .4rem; align-items: baseline; }
+  .prog__cap .hand { font-family: var(--hand); font-size: 1.1rem; color: var(--blue); }
+  @media (max-width: 959px) { .prog__fig { margin-inline: calc(var(--gutter) * -1); } .prog__cap { padding-inline: var(--gutter); } .prog__fig :global(.prog__poster) { aspect-ratio: 4 / 3; } }
+  @media (min-width: 960px) {
+    .prog__grid { grid-template-columns: 1.15fr .85fr; gap: clamp(3rem, 6vw, 6.5rem); }
+    .prog__fig { position: sticky; top: 96px; align-self: start; margin-top: 3.4rem; }
+  }
+
+  /* ─── VIDÉOS ─── */
+  .vids { padding: clamp(4.5rem, 3rem + 6vw, 8rem) 0; background: var(--board); }
+  .vids .h2 { margin-top: 1rem; }
+  .vids__grid { display: grid; gap: 3rem; margin-top: 2.8rem; }
+  @media (min-width: 1000px) { .vids__grid { grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
+  .feat :global(.feat__poster) { aspect-ratio: 16 / 9; width: 100%; }
+  .feat__meta { margin-top: 1rem; font-size: .88rem; color: var(--ink-mute); display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; }
+  .feat__new { color: var(--red); font-size: 1.25rem; }
+  .feat__title { margin-top: .4rem; font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.12; letter-spacing: -.02em; }
+  .feat__desc { margin-top: .6rem; color: var(--ink-soft); max-width: 36rem; }
+  .arch__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; padding-bottom: .9rem; border-bottom: 1.5px solid var(--ink); font-weight: 650; font-size: .92rem; }
+  .arch__h .hand { color: var(--blue); font-size: 1.5rem; font-weight: 400; }
+  .arch__list { list-style: none; margin: 0; padding: 0; }
+  .arch__row { display: grid; grid-template-columns: minmax(7.5rem, 38%) 1fr; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(18,21,31,.13); }
+  .arch__row :global(.arch__poster) { aspect-ratio: 16 / 9; width: 100%; }
+  .arch__meta { font-size: .8rem; color: var(--ink-mute); }
+  .arch__title { margin-top: .2rem; font-family: var(--display); font-weight: 750; font-size: 1.05rem; line-height: 1.2; letter-spacing: -.01em; }
+  .arch__src { margin-top: .3rem; font-size: .74rem; color: var(--ink-mute); }
+
+  /* ─── ÉTUDIER ─── */
+  .study { padding: clamp(4.5rem, 3rem + 6vw, 8rem) 0; background: var(--paper); }
+  .study .h2 { margin-top: 1rem; }
+  .steps { list-style: none; padding: 0; margin: 2.8rem 0 0; display: grid; }
+  .steps li { position: relative; padding: 1.6rem 0 1.8rem; border-top: 1.5px solid var(--ink); }
+  .steps__n { font-size: 1.6rem; color: var(--red); width: 1.7em; height: 1.7em; margin: 0; }
+  .steps h3 { margin-top: .9rem; font-family: var(--display); font-weight: 850; letter-spacing: -.025em; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1; }
+  .steps p { margin-top: .8rem; font-family: var(--math); font-style: italic; font-size: 1.15rem; line-height: 1.45; color: var(--ink); max-width: 26rem; }
+  .steps__link { all: unset; cursor: pointer; display: inline-flex; gap: .4rem; margin-top: 1.1rem; font-weight: 700; font-size: .95rem; color: var(--blue-deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; padding-block: .3rem; }
+  .steps__link:hover { color: var(--red); }
+  .steps__link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  @media (min-width: 900px) {
+    .steps { grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--ink); }
+    .steps li { border-top: 0; padding: 2rem 2.2rem 1rem; }
+    .steps li + li::before { content: ''; position: absolute; left: 0; top: 1.2rem; bottom: 0; width: 2px; background: var(--ink); border-radius: 2px; transform: rotate(.6deg); opacity: .8; }
+    .steps li:first-child { padding-left: 0; }
+  }
+  .study__src { margin-top: 2rem; max-width: 46rem; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--night); color: #eef0f4; padding: clamp(5rem, 3.5rem + 7vw, 9.5rem) 0; position: relative; overflow: hidden; }
+  .contact::before { content: 'lim'; position: absolute; right: -2vw; bottom: -6vw; font-family: var(--math); font-style: italic; font-size: clamp(10rem, 30vw, 28rem); line-height: 1; color: rgba(255,255,255,.035); pointer-events: none; }
+  .contact__in { position: relative; }
+  .contact__hand { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.4rem); color: var(--amber); transform: rotate(-2deg); transform-origin: left; }
+  .contact__title { margin-top: .6rem; font-family: var(--display); font-weight: 900; letter-spacing: -.045em; line-height: .9; font-size: clamp(3rem, 1.6rem + 7vw, 7.4rem); color: #fff; }
+  .contact__title span { display: block; color: #9cbcf5; }
+  .contact__lead { margin-top: 1.4rem; font-size: 1.15rem; color: #c9cdd6; max-width: 34rem; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+  .btn--light { background: #fff; color: var(--ink); border-color: #fff; }
+  .btn--light:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .btn--line { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+  .btn--line:hover { background: #fff; color: var(--ink); border-color: #fff; }
+  .contact__small { margin-top: 2rem; font-size: .85rem; color: #aeb3bf; max-width: 40rem; }
+  .contact__small a { color: #fff; }
+  @media (max-width: 420px) { .contact__actions .btn { width: 100%; } }
+</style>
