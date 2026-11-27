@@ -369,6 +369,7 @@ import { identity, links, latest, archive, posters, voice } from '../data/site';
   .ledger dt { color: var(--red); font-size: 1.3rem; line-height: 1; }
   .ledger dd { font-weight: 650; }
   .prof__fig { position: relative; margin-inline: calc(var(--gutter) * -1); }
+  @media (max-width: 959px) { .prof__fig { order: -1; margin-top: calc(clamp(4.5rem, 3rem + 6vw, 8.5rem) * -1); } .prof__fig :global(.prof__poster) { aspect-ratio: 5 / 4; } .ledger div { grid-template-columns: 6.6rem 1fr; } }
   .prof__fig :global(.prof__poster) { aspect-ratio: 4 / 5; max-height: 80svh; width: 100%; }
   .prof__cap { padding: .9rem var(--gutter) 0; font-size: .9rem; color: var(--ink-soft); }
   .prof__cap .hand { color: var(--blue); font-size: 1.25rem; margin-right: .3rem; }
