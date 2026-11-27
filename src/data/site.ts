@@ -35,7 +35,9 @@ export const channels = {
   school: 'GS. LESCRACKS',
 };
 
-const yt = (id: string, frame = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
+// maxresdefault is served as YouTube's own WebP (about half the bytes); the small auto-frames stay JPEG.
+const yt = (id: string, frame = 'maxresdefault') =>
+  frame === 'maxresdefault' ? `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp` : `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
 
 export interface Video {
   id: string;

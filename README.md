@@ -45,10 +45,10 @@ Configuration (identity, links, videos, posters, quotes) lives in `src/data/site
 
 | Placement | Official image | Video | Permission still needed |
 |---|---|---|---|
-| Hero | `i.ytimg.com/vi/5KxpXeZQ6rA/maxresdefault.jpg` | Mekouar Maths — « 2 BAC : Limites et continuité — Partie 1 » | Replace with a high-resolution portrait at the board, on approval |
-| Le professeur | `i.ytimg.com/vi/P5v2loUyHUM/maxresdefault.jpg` | GS. LESCRACKS — MATHS 2A Bac SVT, Partie 1-2 (2020) | Teacher's and school's approval |
+| Hero | `i.ytimg.com/vi_webp/5KxpXeZQ6rA/maxresdefault.webp` | Mekouar Maths — « 2 BAC : Limites et continuité — Partie 1 » | Replace with a high-resolution portrait at the board, on approval |
+| Le professeur | `i.ytimg.com/vi_webp/P5v2loUyHUM/maxresdefault.webp` | GS. LESCRACKS — MATHS 2A Bac SVT, Partie 1-2 (2020) | Teacher's and school's approval |
 | Au tableau | `i.ytimg.com/vi/5KxpXeZQ6rA/hq1.jpg` | Mekouar Maths (same lesson) | Teacher's approval |
-| Programme | `i.ytimg.com/vi/CxW6YSooijs/maxresdefault.jpg` | GS. LESCRACKS — Partie 2 (2020) | Teacher's and school's approval |
+| Programme | `i.ytimg.com/vi_webp/CxW6YSooijs/maxresdefault.webp` | GS. LESCRACKS — Partie 2 (2020) | Teacher's and school's approval |
 | Vidéos | `5KxpXeZQ6rA/hq2`, `0w7WeQKGW5Y/maxresdefault`, `CxW6YSooijs/hq2`, `P5v2loUyHUM/hq3`, `I8Z7RKH6Z7s/maxresdefault` | Each its own video | Teacher's approval (2020 videos: also the school's) |
 
 The OG image (`public/og.png`) and favicon are original typographic artwork and contain no photo.

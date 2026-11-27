@@ -28,7 +28,7 @@ test('home: loads, notice, noindex, attribution, no console errors, no missing a
   await expect(page.locator('h1')).toHaveText(/Hassan\s*Mekouar/i);
   await expect(page.locator('.hero')).not.toContainText('Mansour');
   for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toHaveCount(1);
-  await expect(page.locator('.hero .poster__img')).toHaveAttribute('src', `https://i.ytimg.com/vi/${HERO_ID}/maxresdefault.jpg`);
+  await expect(page.locator('.hero .poster__img')).toHaveAttribute('src', `https://i.ytimg.com/vi_webp/${HERO_ID}/maxresdefault.webp`);
   await expect(page.locator('.hero .poster__credit')).toHaveText('Image : vidéo officielle YouTube — Mekouar Maths');
   expect(await page.locator('.hero .poster__img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(400);
   expect(await page.locator('a[href="#"]').count()).toBe(0);
@@ -127,7 +127,7 @@ test('every official poster plays its own video, only on click', async ({ page }
   const ids = await posters.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.poster!));
   for (const [i, id] of ids.entries()) {
     const p = posters.nth(i);
-    await expect(p.locator('.poster__img')).toHaveAttribute('src', new RegExp(`^https://i\\.ytimg\\.com/vi/${id.replace(/-/g, '\\-')}/`));
+    await expect(p.locator('.poster__img')).toHaveAttribute('src', new RegExp(`^https://i\\.ytimg\\.com/vi(_webp)?/${id.replace(/-/g, '\\-')}/`));
     await expect(p.locator('button')).toHaveAttribute('aria-label', /^Lire la vidéo officielle : /);
   }
   // no image is used twice
